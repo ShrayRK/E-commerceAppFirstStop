@@ -9,7 +9,7 @@ import { FaUserCircle } from "react-icons/fa";
 export default function Nav() {
     const { cart } = useCart();
     const { searchQuery, setSearchQuery } = useSearch();
-    const { isLoggedIn, user, logoutUser } = useLogin();
+    const { user } = useLogin();
     const { wish } = useWishList();
 
     const totalWish = wish.length;
@@ -66,26 +66,13 @@ export default function Nav() {
                                 WishList ({ totalWish })
                             </Link>
                         </li>
-                        {isLoggedIn ? (
-                            <>
-                                <li className="nav-item">
-                                    <Link to="/profile" className="nav-link">
-                                        Hello, {user?.name && user.name.charAt(0).toUpperCase() + user.name.slice(1)} 
-                                    </Link>
-                                </li>
-                                <li className="nav-item">
-                                    <button className="nav-link" onClick={handleLogoutClick}>
-                                        Logout
-                                    </button>
-                                </li>
-                            </>
-                        ) : (
+                         
                             <li className="nav-item">
-                                <Link to="/login" className="nav-link">
+                                <Link to="/userProfile" className="nav-link">
                                     <FaUserCircle size={22} />
                                 </Link>
                             </li>
-                        )}
+                       
                     </ul>
                     {(location.pathname === "/productList" || location.pathname.startsWith("/productList/")) && ( 
                         <form className="d-flex" onSubmit={handleSearch}>

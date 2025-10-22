@@ -1,4 +1,4 @@
-/* Products.css */
+Products.css
 
 /* ---------- Container ---------- */
 .Products .container {
@@ -19,11 +19,13 @@
 
 /* ---------- Filter Section ---------- */
 .Products .filters-section {
+  max-width: 500px;
   background-color: #f8f9fa;
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  padding: 1.5rem;
-  margin-bottom: 2rem;
+  padding-bottom: 3rem;
+  margin: 0 auto;
+  text-align: center;
 }
 
 .Products label h2 {
@@ -45,13 +47,60 @@
   box-shadow: 0 0 6px rgba(108, 99, 255, 0.4);
 }
 
+/* Filter Block Styling */
+.Products .filter-block {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.Products .filter-block h5 {
+  color: #2c3e50;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+}
+
+/* Adjust card layout */
+.Products .card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: 0.3s ease;
+}
+
+.Products .card:hover {
+  transform: translateY(-4px);
+}
+
+/* Responsive grid fix */
+@media (max-width: 768px) {
+  .Products .col-md-6 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+.Products .filter-block {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.Products .filter-block h5 {
+  color: #2c3e50;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+} 
+
 /* ---------- Product Cards ---------- */
 .Products .card {
   border: none;
-  border-radius: 15px;
-  overflow: hidden;
-  background-color: #fff;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
   transition: 0.3s ease-in-out;
 }
 
@@ -139,6 +188,28 @@
   color: #555;
 }
 
+.price-values {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.price-slider {
+  width: 100%;
+  cursor: pointer;
+}
+
+.price-range-label {
+  font-weight: 500;
+  color: #333;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+}
+
+
+
 /* ---------- Responsive Design ---------- */
 
 /* Medium screens (tablets) */
@@ -158,8 +229,9 @@
 
 /* Small screens (mobiles) */
 @media (max-width: 768px) {
-  .Products .container {
-    padding: 1rem;
+  .Products .col-md-6 {
+    flex: 0 0 100%;
+    max-width: 100%;
   }
 
   .Products .display-3 {
