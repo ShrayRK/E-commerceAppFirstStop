@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { useLogin } from "../context/LoginContext";
 import { useNavigate } from "react-router-dom";
-import "./UserProfile.css";
 import { ToastContainer } from "react-toastify";
+import { FaMapMarkerAlt, FaBoxOpen, FaUserCircle } from "react-icons/fa";
+import "./UserProfile.css";
 
 export const UserProfile = () => {
-  const { user, addAddress, removeAddress, updateAddress } = useLogin();
+  const { user, addAddress, removeAddress, updateAddress, logoutUser } = useLogin();
   const navigate = useNavigate();
 
   const [newAddressInput, setNewAddressInput] = useState("");
@@ -43,60 +44,42 @@ export const UserProfile = () => {
   const addresses = user?.addresses || [];
 
   return (
-    <div className="UserProfile container">
-      <h2 className="mb-2">User Profile</h2>
-      {user && (
-        <div className="cardUser mb-2">
-          <div className="cardUser-body">
-            <img
-              className="img"
-              src="https://cdn.pixabay.com/photo/2016/08/08/09/17/avatar-1577909_960_720.png"
-              alt="User pic."
-            />
-            <p className="lead">
-              <strong>Username:</strong> {user.name || "Guest"}
-            </p>
-            <h4 className="mt-4">Your Saved Shipping Address:</h4>
+    <div className="user-dashboard container">
+      <h2 className="dashboard-title">My Account</h2>
+
+      <div className="profile-section">
+        <div className="profile-card">
+          <FaUserCircle className="profile-icon" />
+          <h3>{user?.name || "Guest User"}</h3>
+          <p className="email-text">{user?.email}</p>
+        </div>
+
+        <div className="details-grid">
+          <div className="card-section">
+            <h4 className="section-title">
+              <FaMapMarkerAlt /> Saved Addresses
+            </h4>
             {addresses.length === 0 ? (
-              <p>No addresses saved yet. Add address.</p>
+              <p className="empty-text">No addresses saved yet.</p>
             ) : (
-              <ul className="list-group mb-4">
+              <ul className="address-list">
                 {addresses.map((addr, index) => (
-                  <li
-                    key={index}
-                    className={`list-group-item ${
-                      editAddressIndex === index
-                        ? "edit-mode"
-                        : "d-flex justify-content-between align-items-start"
-                    }`}
-                  >
+                  <li key={index} className="address-item">
                     {editAddressIndex === index ? (
                       <form
                         onSubmit={(e) => handleEditAddressSave(e, addr)}
-                        className="edit-address-form"
+                        className="address-edit-form"
                       >
-                        <label htmlFor="editAddress" className="form-label">
-                          Edit address
-                        </label>
                         <textarea
-                          id="editAddress"
-                          className="form-control"
-                          rows="3"
                           value={editedAddressText}
                           onChange={(e) => setEditedAddressText(e.target.value)}
                           required
                         ></textarea>
-
-                        <div className="mt-2">
-                          <button
-                            type="submit"
-                            className="btn btn-success btn-sm me-2"
-                          >
-                            Save
-                          </button>
+                        <div className="address-actions">
+                          <button type="submit" className="save-btn">Save</button>
                           <button
                             type="button"
-                            className="btn btn-secondary btn-sm"
+                            className="cancel-btn"
                             onClick={() => setEditAddressIndex(null)}
                           >
                             Cancel
@@ -105,10 +88,10 @@ export const UserProfile = () => {
                       </form>
                     ) : (
                       <>
-                        <span className="address-text me-auto">{addr}</span>
-                        <div>
+                        <p className="address-text">{addr}</p>
+                        <div className="address-actions">
                           <button
-                            className="btn btn-info btn-sm me-2"
+                            className="edit-btn"
                             onClick={() => {
                               setEditAddressIndex(index);
                               setEditedAddressText(addr);
@@ -117,7 +100,7 @@ export const UserProfile = () => {
                             Edit
                           </button>
                           <button
-                            className="btn btn-danger btn-sm"
+                            className="delete-btn"
                             onClick={() => removeAddress(addr)}
                           >
                             Remove
@@ -130,50 +113,36 @@ export const UserProfile = () => {
               </ul>
             )}
 
-            <h4>Add New Address:</h4>
-            <form onSubmit={handleAddressSubmit} className="mt-3">
-              <div className="mb-3">
-                <label
-                  htmlFor="newAddress"
-                  className="form-label visually-hidden"
-                >
-                  New Full Address:
-                </label>
-                <textarea
-                  id="newAddress"
-                  className="form-control textarea"
-                  rows="3"
-                  value={newAddressInput}
-                  onChange={(e) => setNewAddressInput(e.target.value)}
-                  placeholder="Enter a new full shipping address"
-                  required
-                ></textarea>
-              </div>
-              <button type="submit" className="btn btn-primary">
-                Add Address
-              </button>
+            <form onSubmit={handleAddressSubmit} className="add-address-form">
+              <textarea
+                value={newAddressInput}
+                onChange={(e) => setNewAddressInput(e.target.value)}
+                placeholder="Enter a new full shipping address"
+                required
+              ></textarea>
+              <button type="submit" className="add-btn">Add Address</button>
             </form>
-            <h4 className="mt-4">Your Order History:</h4>
-            {user.orders && user.orders.length > 0 ? (
-              <ul className="list-group mb-4">
+            <button onClick={handleLogout} className="logout-btn">Logout</button>
+          </div>
+
+          <div className="card-section">
+            <h4 className="section-title">
+              <FaBoxOpen /> Order History
+            </h4>
+            {user?.orders && user.orders.length > 0 ? (
+              <ul className="order-list">
                 {user.orders.map((order) => (
-                  <li key={order.id} className="list-group-item">
-                    <p>
-                      <strong>Order ID: </strong> {order.id}{" "}
-                    </p>
-                    <p>
-                      <strong>Date: </strong> {order.date}{" "}
-                    </p>
-                    <p>
-                      <strong>Address: </strong> {order.address}{" "}
-                    </p>
-                    <p>
-                      <strong>Total: </strong> {order.total.toFixed(2)}{" "}
-                    </p>
-                    <ul>
+                  <li key={order.id} className="order-item">
+                    <div className="order-header">
+                      <p><strong>Order ID:</strong> {order.id}</p>
+                      <p><strong>Date:</strong> {order.date}</p>
+                    </div>
+                    <p><strong>Total:</strong> $ {order.total.toFixed(2)}</p>
+                    <p><strong>Address:</strong> {order.address}</p>
+                    <ul className="order-items">
                       {order.items.map((item, i) => (
                         <li key={i}>
-                          {item.brand} (x{item.qty}) - {item.price * item.qty}
+                          {item.brand} (x{item.qty}) - $ {item.price * item.qty}
                         </li>
                       ))}
                     </ul>
@@ -181,11 +150,12 @@ export const UserProfile = () => {
                 ))}
               </ul>
             ) : (
-              <p>No orders placed yet.</p>
+              <p className="empty-text">No orders placed yet.</p>
             )}
           </div>
         </div>
-      )}
+      </div>
+
       <ToastContainer />
     </div>
   );

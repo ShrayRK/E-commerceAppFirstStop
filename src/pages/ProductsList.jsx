@@ -22,7 +22,7 @@ export const Products = () => {
   const [productData, setProductData] = useState([]);
   const [selectedCategories, setSelectedCategories] = useState([]);
   const [selectedRating, setSelectedRating] = useState("");
-  const [priceRange, setPriceRange] = useState([0, 3000]);
+  const [priceRange, setPriceRange] = useState([0, 2000]);
   const [sortOrder, setSortOrder] = useState("None");
 
   const handleCategoryChange = (event) => {
@@ -31,6 +31,10 @@ export const Products = () => {
       prev.includes(value) ? prev.filter((c) => c !== value) : [...prev, value]
     );
   };
+
+  const filteredProducts = data?.filter((product) => 
+    product.brand.toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
   useEffect(() => {
     if (!data) return;
@@ -54,14 +58,13 @@ export const Products = () => {
     }
 
     if (selectedRating !== "") {
-      if (selectedRating === "1-4")
-        filtered = filtered.filter((p) => p.rating >= 1 && p.rating < 4);
-      else if (selectedRating === "4-7")
-        filtered = filtered.filter((p) => p.rating >= 4 && p.rating < 7);
-      else if (selectedRating === "7-10")
-        filtered = filtered.filter((p) => p.rating >= 7 && p.rating <= 10);
-    } 
-    
+      if (selectedRating === "4 and above"){
+        filtered = filtered.filter((product) => product.rating >= 4);
+      } else if (selectedRating === "7 and above"){
+        filtered = filtered.filter((product) => product.rating >= 7);
+      }
+    }
+
     filtered = filtered.filter(
       (p) => p.price >= priceRange[0] && p.price <= priceRange[1]
     );
@@ -98,7 +101,7 @@ export const Products = () => {
                 id="sortPrice"
                 value={sortOrder}
                 onChange={(e) => setSortOrder(e.target.value)}
-                className="p-3 form-control text-center fw-bold"
+                className="p-1 form-control text-center fw-bold"
               >
                 <option value="None">None</option>
                 <option value="LowToHigh">Price: Low to High</option>
@@ -109,9 +112,24 @@ export const Products = () => {
           {!category && (
             <div className="filters-section mb-5">
               <h2 className="text-center mb-4">Filters</h2>
+              <div className="filter-block mb-4">
+                <label htmlFor="sortPrice">
+                  <h5>Sort by Price</h5>
+                </label>
+                <select
+                  id="sortPrice"
+                  value={sortOrder}
+                  onChange={(e) => setSortOrder(e.target.value)}
+                  className="p-1 form-control text-center fw-bold"
+                >
+                  <option value="None">None</option>
+                  <option value="LowToHigh">Price: Low to High</option>
+                  <option value="HighToLow">Price: High to Low</option>
+                </select>
+              </div>
 
               <div className="filter-block mb-4">
-                <h5>Product By Category</h5>
+                <h5>Category</h5>
                 {[
                   "Bags",
                   "Clothing",
@@ -135,10 +153,9 @@ export const Products = () => {
                   </div>
                 ))}
               </div>
-
               <div className="filter-block mb-4">
                 <h5>Rating</h5>
-                {["1-4", "4-7", "7-10"].map((range) => (
+                {["4 and above", "7 and above"].map((range) => (
                   <div key={range} className="form-check text-start">
                     <input
                       className="form-check-input"
@@ -146,10 +163,10 @@ export const Products = () => {
                       name="rating"
                       value={range}
                       id={range}
-                      checked={selectedRating === range} 
+                      checked={selectedRating === range}
                       onChange={(e) => {
                         if (selectedRating === e.target.value) {
-                          setSelectedRating(""); 
+                          setSelectedRating("");
                         } else {
                           setSelectedRating(e.target.value);
                         }
@@ -171,7 +188,7 @@ export const Products = () => {
                 <Range
                   step={10}
                   min={0}
-                  max={3000}
+                  max={2000}
                   values={priceRange}
                   onChange={(values) => setPriceRange(values)}
                   renderTrack={({ props, children }) => (
@@ -215,7 +232,9 @@ export const Products = () => {
         </div>
         <div className="col-md-9 col-lg-10 p-4">
           <div className="d-flex justify-content-between align-items-center mb-3">
-            <h2 className="m-0">{category ? `${category}` : "All Products"}</h2>
+            <h2 className="m-0">
+              {category ? `${category}` : "All Products"} ({productData.length})
+            </h2>
           </div>
 
           {loading ? (
@@ -244,7 +263,7 @@ export const Products = () => {
                           <strong>Rating:</strong> {pData.rating}
                         </p>
                         <p className="card-text mb-2">
-                          <strong>Price:</strong> {pData.price} $
+                          <strong>Price:</strong> $ {pData.price} 
                         </p>
                         <Link
                           to={`/productDetails/${pData.brand}`}

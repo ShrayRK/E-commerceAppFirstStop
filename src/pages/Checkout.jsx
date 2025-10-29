@@ -2,8 +2,8 @@ import React, { useState, useEffect } from "react";
 import { useCart } from "../context/CartContext";
 import { useLogin } from "../context/LoginContext";
 import { useLocation, useNavigate } from "react-router-dom";
-import "./Checkout.css";
 import { toast } from "react-toastify";
+import "./Checkout.css";
 
 export const Checkout = () => {
   const { cart, emptyCart } = useCart();
@@ -62,11 +62,8 @@ export const Checkout = () => {
     };
 
     addOrder(orderDetails);
-
     emptyCart();
-
     setOrderPlaced(true);
-
     toast.success("Order placed successfully!");
 
     setTimeout(() => {
@@ -76,130 +73,119 @@ export const Checkout = () => {
 
   return (
     <div className="Checkout">
-      <div className="checkout-container container py-5">
-        <h2 className="checkout-title">Checkout</h2>
+      <h2 className="checkout-title">Checkout</h2>
 
-        {orderPlaced ? (
-          <div className="alert alert-success text-center py-4">
-           <h4> Your order has been placed successfully! </h4>
-            <p className="mt-3">
-            Redirecting to your profile page to view order confirmation.
-            </p>
+      {orderPlaced ? (
+        <div className="checkout-success">
+          <h4>Your order has been placed successfully!</h4>
+          <p className="mt-3">
+            Redirecting you to your profile page to view order confirmation...
+          </p>
+        </div>
+      ) : (
+        <form onSubmit={handlePlaceOrder} className="checkout-form">
+          <div className="row">
+            <div className="col-md-6">
+               <div className="checkout-card">
+            <h4>Order Summary</h4>
+            <ul>
+              {cart.map((item) => (
+                <li key={item.brand}>
+                  {item.brand} (x{item.qty})
+                  <span>${(item.price * item.qty).toFixed(2)}</span>
+                </li>
+              ))}
+              <li>
+                Total
+                <span>${totalAmount.toFixed(2)}</span>
+              </li>
+            </ul>
           </div>
-        ) : (
-          <form onSubmit={handlePlaceOrder}>
-            <div className="card checkout-card mb-4">
-                <div className="card-body">
-                  <h4 className="mb-3">Order Summary</h4>
-                  <ul className="list-group list-group-flush py-2">
-                    {cart.map((item) => (
-                      <li
-                        key={item.brand}
-                        className="list-group-item d-flex justify-content-between"
-                      >
-                        {item.brand} (x{item.qty})
-                        <span>${(item.price * item.qty).toFixed(2)}</span>
-                      </li>
-                    ))}
-                    <li className="list-group-item d-flex justify-content-between fw-bold">
-                      Total
-                      <span>${totalAmount.toFixed(2)}</span>
-                    </li>
-                  </ul>
-              </div>
-              </div>
-              <div className="card checkout-card mb-4">
-                <div className="card-body">
-                  <h4 className="mb-3">Shipping Address</h4>
-                  {addresses.length > 0 ? (
-                    <>
-                      <p className="mb-2">Select a saved address:</p>
-                      {addresses.map((addr, index) => (
-                        <div className="form-check mb-2" key={index}>
-                          <input
-                            className="form-check-input"
-                            type="radio"
-                            name="shippingAddress"
-                            id={`address-${index}`}
-                            value={addr}
-                            checked={selectedAddress === addr}
-                            onChange={() => {
-                              setSelectedAddress(addr);
-                              setTempNewAddressInput("");
-                            }}
-                          />
-                          <label
-                            className="form-check-label"
-                            htmlFor={`address-${index}`}
-                          >
-                            {addr}
-                          </label>
-                        </div>
-                      ))}
-                    </>
-                  ) : (
-                    <p>No saved addresses. Please add one below.</p>
-                  )}
+            </div>
+         <div className="col-md-6">
+            <div className="checkout-card">
+            <h4>Shipping Address</h4>
 
-                  <div className="form-check mt-3 mb-3">
+            {addresses.length > 0 ? (
+              <>
+                <p className="mb-2">Select a saved address:</p>
+                {addresses.map((addr, index) => (
+                  <div className="form-check" key={index}>
                     <input
                       className="form-check-input"
                       type="radio"
                       name="shippingAddress"
-                      id="newTempAddress"
-                      value="new"
-                      checked={
-                        selectedAddress === "new" || addresses.length === 0
-                      }
-                      onChange={() => setSelectedAddress("new")}
+                      id={`address-${index}`}
+                      value={addr}
+                      checked={selectedAddress === addr}
+                      onChange={() => {
+                        setSelectedAddress(addr);
+                        setTempNewAddressInput("");
+                      }}
                     />
                     <label
                       className="form-check-label"
-                      htmlFor="newTempAddress"
+                      htmlFor={`address-${index}`}
                     >
-                      Enter a new address
+                      {addr}
                     </label>
                   </div>
+                ))}
+              </>
+            ) : (
+              <p>No saved addresses. Please add one below.</p>
+            )}
 
-                  {(selectedAddress === "new" || addresses.length === 0) && (
-                    <div className="mb-3">
-                      <textarea
-                        id="tempNewShippingAddress"
-                        className="form-control"
-                        rows="7"
-                        cols="90"
-                        value={tempNewAddressInput}
-                        onChange={(e) => setTempNewAddressInput(e.target.value)}
-                        required={
-                          selectedAddress === "new" || addresses.length === 0
-                        }
-                        placeholder="Enter full shipping address for this order"
-                      ></textarea>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-            <div className="row mt-4">
-              <div className="col-12">
-                <button
-                  type="submit"
-                  className="btn btn-success btn-lg w-100 place-order-btn"
-                  disabled={
-                    !(
-                      (selectedAddress && selectedAddress !== "new") ||
-                      ((selectedAddress === "new" || addresses.length === 0) &&
-                        tempNewAddressInput.trim() !== "")
-                    )
-                  }
-                >
-                  Place Order
-                </button>
-              </div>
+            <div className="form-check mt-3">
+              <input
+                className="form-check-input"
+                type="radio"
+                name="shippingAddress"
+                id="newTempAddress"
+                value="new"
+                checked={
+                  selectedAddress === "new" || addresses.length === 0
+                }
+                onChange={() => setSelectedAddress("new")}
+              />
+              <label
+                className="form-check-label"
+                htmlFor="newTempAddress"
+              >
+                Enter a new address
+              </label>
             </div>
-          </form>
-        )}
-      </div>
+
+            {(selectedAddress === "new" || addresses.length === 0) && (
+              <textarea
+                id="tempNewShippingAddress"
+                rows="5"
+                value={tempNewAddressInput}
+                onChange={(e) => setTempNewAddressInput(e.target.value)}
+                required={
+                  selectedAddress === "new" || addresses.length === 0
+                }
+                placeholder="Enter full shipping address for this order"
+              ></textarea>
+            )}
+          </div>    
+         </div>
+          </div>
+          <button
+            type="submit"
+            className="place-order-btn"
+            disabled={
+              !(
+                (selectedAddress && selectedAddress !== "new") ||
+                ((selectedAddress === "new" || addresses.length === 0) &&
+                  tempNewAddressInput.trim() !== "")
+              )
+            }
+          >
+            Place Order
+          </button>
+        </form>
+      )}
     </div>
   );
 };

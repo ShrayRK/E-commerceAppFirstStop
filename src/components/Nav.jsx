@@ -1,44 +1,37 @@
 import React, { useState, useEffect } from "react";
-import { Link, useLocation } from "react-router-dom" 
+import { Link, useLocation, useNavigate } from "react-router-dom" 
 import { useCart } from "../context/CartContext";
 import { useSearch } from "../context/SearchContext";
-import { useLogin } from "../context/LoginContext"
 import { useWishList } from "../context/WishListContext";
 import { FaUserCircle } from "react-icons/fa";
 
 export default function Nav() {
     const { cart } = useCart();
     const { searchQuery, setSearchQuery } = useSearch();
-    const { user } = useLogin();
     const { wish } = useWishList();
+    const navigate = useNavigate();
+    const location = useLocation();
 
     const totalWish = wish.length;
     
     const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
 
-    const [searchTerm, setSearchTerm] = useState(searchQuery)
+    const [searchTerm, setSearchTerm] = useState(searchQuery);
 
-    const location = useLocation();
+    useEffect(() => {
+        setSearchTerm(searchQuery)
+    }, [searchQuery]);
 
-    const handleSearch = (event) => {
+
+       const handleSearch = (event) => {
         event.preventDefault();
-        setSearchQuery(searchTerm);
+
+        setSearchQuery(searchTerm.trim());
+        
+        if (!location.pathname.startsWith("/productList")) {
+      navigate("/productList");
+      }
     };
-
-    const handleLogoutClick = () => {
-        logoutUser();
-        setSearchQuery("");
-        setSearchTerm("");
-    }
-
-  useEffect(() => {
-        if (location.pathname !== "/productList" && location.pathname !== "/productList/:category") {
-            setSearchQuery("");
-            setSearchTerm("");
-        } else {
-            setSearchTerm(searchQuery); 
-        }
-    }, [location.pathname, setSearchQuery, searchQuery]);
   
   return (
         <nav className="navbar navbar-expand-lg navbar-light bg-light">
@@ -74,11 +67,11 @@ export default function Nav() {
                             </li>
                        
                     </ul>
-                    {(location.pathname === "/productList" || location.pathname.startsWith("/productList/")) && ( 
+                    {(location.pathname.startsWith("/productList") || location.pathname === "/cart" || location.pathname === "/wishlist") && ( 
                         <form className="d-flex" onSubmit={handleSearch}>
                             <input
                                 className="form-control me-2"
-                                type="search"
+                                type="text"
                                 placeholder="Search products by brand"
                                 aria-label="Search"
                                 value={searchTerm}
@@ -93,4 +86,4 @@ export default function Nav() {
             </div>
         </nav>
     )
-}
+};

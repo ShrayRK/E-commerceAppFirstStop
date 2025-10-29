@@ -50,10 +50,6 @@ export const Home = () => {
             </div>
             </div>
         </div>
-         <div style={{ textAlign: "center" }}>    
-          <button onClick={notify} className="notify-btn col-md-4 p-2 m-4">Sale!</button>
-        </div>
-               <ToastContainer />
         </>
     )
 }

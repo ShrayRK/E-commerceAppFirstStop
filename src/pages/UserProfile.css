@@ -1,89 +1,154 @@
-.UserProfile {
-  font-family: sans-serif;
+.user-dashboard {
+  font-family: "Inter", sans-serif;
+  color: #222;
+  padding: 2rem 1rem;
+}
+
+.dashboard-title {
+  font-size: 2rem;
+  font-weight: 600;
   text-align: center;
-  margin-top: 0;
-  padding-top: 1rem;
+  margin-bottom: 2rem;
+  color: #333;
 }
 
-/* Align the user card right below the heading */
-.UserProfile .cardUser {
+/* Profile Card */
+.profile-section {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
-  margin-top: 0.5rem; /* very small gap below heading */
 }
 
-/* Card body styling */
-.UserProfile .cardUser-body {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.profile-card {
+  background: #fff;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  border-radius: 12px;
+  padding: 2rem;
   text-align: center;
   width: 100%;
-  max-width: 600px;
+  max-width: 350px;
+  margin-bottom: 2rem;
 }
 
-/* Profile Image */
-.cardUser-body img {
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  object-fit: contain;
+.profile-icon {
+  font-size: 80px;
+  color: #007bff;
+  margin-bottom: 0.5rem;
+}
+
+.email-text {
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.logout-btn {
+  margin-top: 1rem;
+  background: #f43f5e;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+.logout-btn:hover {
+  background: #e11d48;
+}
+
+/* Grid for sections */
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  width: 100%;
+  max-width: 900px;
+}
+
+@media (min-width: 768px) {
+  .details-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Card sections */
+.card-section {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #007bff;
   margin-bottom: 1rem;
 }
 
-/* ---------- Text Size & Spacing ---------- */
-.UserProfile li,
-.UserProfile p,
-.UserProfile label {
-  font-size: 1.1rem;     /* bigger text */
-  line-height: 1.6;      /* more breathing room */
-}
-
-/* ---------- List Container ---------- */
-.UserProfile ul {
-  width: 80%;             /* make list stretch more */
-  max-width: 700px;       /* but keep it neat on big screens */
-  margin: 1rem auto;      /* center align */
-  text-align: left;
-}
-
-/* ---------- Address Textarea ---------- */
-.UserProfile textarea {
-  width: 450px;
-  height: 100px;             /* increase height */
-  font-size: 1.1rem;         /* slightly larger text */
-  padding: 1rem;
-  border: 1px solid #ccc;
+/* Address and Order lists */
+.address-item,
+.order-item {
+  background: #f9fafb;
   border-radius: 8px;
-  resize: vertical;
-  box-sizing: border-box;
-  margin: 0 auto;            /* keep centered */
-  display: block;            /* required for margin auto to work */
+  padding: 1rem;
+  margin-bottom: 1rem;
+  transition: background 0.3s ease;
 }
 
+.address-item:hover,
+.order-item:hover {
+  background: #f1f5f9;
+}
 
-/* ---------- MEDIA QUERIES ---------- */
+.address-actions button {
+  margin-right: 0.5rem;
+}
 
-/* Tablet+ */
-@media (min-width: 768px) {
-  .cardUser {
-    flex-direction: row;   /* image left, details right */
-  }
+.edit-btn,
+.delete-btn,
+.save-btn,
+.cancel-btn,
+.add-btn {
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
 
-  .cardUserImg {
-    width: 50%;
-    max-height: 500px;
-    padding: 2rem;
-  }
+.edit-btn { background: #3b82f6; color: white; }
+.delete-btn { background: #ef4444; color: white; }
+.save-btn { background: #10b981; color: white; }
+.cancel-btn { background: #9ca3af; color: white; }
+.add-btn { background: #2563eb; color: white; }
 
-  .cardUser-body {
-    width: 50%;
-    text-align: left;
-  }
+.edit-btn:hover { background: #2563eb; }
+.delete-btn:hover { background: #dc2626; }
+.save-btn:hover { background: #059669; }
+.cancel-btn:hover { background: #6b7280; }
+.add-btn:hover { background: #1d4ed8; }
 
-  .cardUserSpace {
-    justify-content: flex-start;
-  }
+/* Textareas */
+.address-edit-form textarea,
+.add-address-form textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  resize: vertical;
+  margin-bottom: 0.8rem;
+}
+
+.empty-text {
+  color: #666;
+  font-style: italic;
+  margin-top: 0.5rem;
 }

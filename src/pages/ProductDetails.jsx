@@ -62,7 +62,7 @@ export const ProductDetails = () => {
                     <p>
                       <strong>Price: </strong>
                       <small className="text-body-secondary">
-                        {productDetails.price} $
+                       $ {productDetails.price} 
                       </small>
                     </p>
                     <p>

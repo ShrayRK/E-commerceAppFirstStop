@@ -7,6 +7,11 @@ export const WishList = () => {
     const { wish, removeFromList } = useWishList();
     const { addToCart } = useCart();
 
+    const handleAddToCart = (pData) => {
+      addToCart(pData);
+      removeFromList(pData.brand);
+    }
+
     return(
         <div className="wishlist-page wishlist-container container py-5">
             <h2 className="mb-4"> Your WishList </h2>
@@ -28,10 +33,10 @@ export const WishList = () => {
                 <div className="card-body">
                     <h5 className="card-title pb-2">{pData.brand}</h5>
                     <p className="card-text"><strong>Rating: </strong>{pData.rating}</p>
-                    <p className="card-text"><strong>Price: </strong>{pData.price} $</p>
+                    <p className="card-text"><strong>Price: </strong>$ {pData.price}</p>
                   <div className="space pt-5">
                       <button type="button" className="btn btn-danger" onClick={() => removeFromList(pData.brand)}>Remove</button>
-                      <button type="button" className="btn btn-primary" onClick={() => addToCart(pData)}>Add To Cart</button>
+                      <button type="button" className="btn btn-primary" onClick={() => handleAddToCart(pData)}>Move To Cart</button>
                   </div>
                 </div>
               </div>

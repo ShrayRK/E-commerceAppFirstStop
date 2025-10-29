@@ -1,154 +1,178 @@
-.Checkout {
-  font-family: sans-serif;
-  text-align: center;
-}
+/***********************
+ * Checkout Page Styles
+ * Fully Scoped under `.Checkout`
+ * Modern, clean, and isolated
+ ***********************/
 
-.checkout-container {
+.Checkout {
+  font-family: "Poppins", sans-serif;
+  background-color: #f8f9fb;
+  min-height: 100vh;
   padding: 2rem 1rem;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  flex-direction: column;
 }
 
-.checkout-title {
-  text-align: center;
+/* ---- Header ---- */
+.Checkout .checkout-title {
   font-weight: 600;
+  font-size: 2rem;
+  color: #1f1f1f;
   margin-bottom: 2rem;
-  color: #222;
-  font-size: 1.8rem;
-}
-
-.checkout-card {
-  border: none;
-  border-radius: 0.75rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  height: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;           /* ✅ centers horizontally */
-  justify-content: center;       /* ✅ centers vertically */
-  margin: 0 auto;
-  max-width: 600px;
-  background-color: #fff;
-  padding: 2rem;
-  text-align: center;            /* ✅ center text inside */
-}
-
-.checkout-card .card-body {
-  display: flex;
-  flex-direction: column;
-  align-items: center;           /* ✅ center horizontally */
-  justify-content: center;       /* ✅ center vertically */
   text-align: center;
+}
+
+/* ---- Card Containers ---- */
+.Checkout .checkout-card {
   width: 100%;
-  padding: 1.5rem 1rem;
+  max-width: 650px;
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  margin-bottom: 2rem;
+  padding: 2rem 1.5rem;
+  text-align: left;
+  transition: transform 0.3s ease;
 }
 
-.checkout-card h4 {
-  font-weight: 500;
+.Checkout .checkout-card:hover {
+  transform: translateY(-2px);
+}
+
+.Checkout .checkout-card h4 {
+  font-weight: 600;
+  color: #222;
   margin-bottom: 1rem;
-  color: #333;
-  text-align: center;
+  text-align: left;
 }
 
-.form-check-label {
+/* ---- Order Summary ---- */
+.Checkout .checkout-card ul {
+  width: 100%;
+  padding-left: 0;
+  list-style: none;
+}
+
+.Checkout .checkout-card li {
+  font-size: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+}
+
+.Checkout .checkout-card li:last-child {
+  border-bottom: none;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+/* ---- Address Section ---- */
+.Checkout .form-check {
+  text-align: left;
+  margin-bottom: 0.75rem;
+}
+
+.Checkout .form-check-input {
+  cursor: pointer;
+  accent-color: #007bff;
+}
+
+.Checkout .form-check-label {
   margin-left: 0.5rem;
+  color: #333;
   font-size: 0.95rem;
-  color: #444;
-  text-align: center;
 }
 
-#tempNewShippingAddress {
+.Checkout #tempNewShippingAddress {
   resize: vertical;
-  font-size: 0.95rem;
+  width: 100%;
   border-radius: 0.5rem;
   border: 1px solid #ccc;
-  padding: 0.5rem;
-  width: 100%;
-  text-align: center;
+  padding: 0.75rem;
+  font-size: 0.95rem;
+  margin-top: 0.5rem;
+  outline: none;
+  transition: border-color 0.3s ease;
 }
 
-.checkout-container .alert {
-  margin: 1rem auto;
-  padding: 1.5rem;
+.Checkout #tempNewShippingAddress:focus {
+  border-color: #007bff;
+}
+
+/* ---- Success Alert ---- */
+.Checkout .checkout-success {
+  background-color: #e8f9ee;
+  color: #1e7a34;
+  border: 1px solid #bde6c3;
   border-radius: 0.5rem;
-  font-size: 1rem;
+  padding: 2rem;
   text-align: center;
+  font-size: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
-.place-order-btn {
+/* ---- Button ---- */
+.Checkout .place-order-btn {
   margin-top: 1.5rem;
   font-size: 1.1rem;
   font-weight: 600;
   border-radius: 0.5rem;
-  padding: 0.75rem;
+  padding: 0.9rem;
   width: 100%;
-  background-color: #007bff;
+  background: linear-gradient(90deg, #007bff, #0062cc);
   color: white;
   border: none;
   cursor: pointer;
-  transition: background 0.3s ease;
+  transition: background 0.3s ease, transform 0.2s ease;
 }
 
-.place-order-btn:hover {
-  background-color: #0056b3;
+.Checkout .place-order-btn:hover {
+  background: linear-gradient(90deg, #0069d9, #004b9a);
+  transform: translateY(-2px);
 }
 
-/* ✅ Tablet & Mobile optimization */
+.Checkout .place-order-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---- Responsive Design ---- */
 @media (max-width: 768px) {
-  .checkout-container {
+  .Checkout {
     padding: 1.5rem 0.75rem;
   }
 
-  .checkout-card {
-    max-width: 95%;
+  .Checkout .checkout-title {
+    font-size: 1.6rem;
+  }
+
+  .Checkout .checkout-card {
     padding: 1.5rem;
+    max-width: 95%;
   }
 
-  .checkout-title {
-    font-size: 1.5rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .checkout-card h4 {
-    font-size: 1.1rem;
-  }
-
-  .form-check-label,
-  #tempNewShippingAddress,
-  .checkout-container .alert {
-    font-size: 0.9rem;
-  }
-
-  .place-order-btn {
+  .Checkout .place-order-btn {
     font-size: 1rem;
-    padding: 0.7rem;
+    padding: 0.8rem;
   }
 }
 
-/* ✅ Extra small mobile (phones < 480px) */
 @media (max-width: 480px) {
-  .checkout-container {
-    padding: 1rem 0.5rem;
+  .Checkout .checkout-title {
+    font-size: 1.4rem;
   }
 
-  .checkout-card {
-    max-width: 100%;
-    border-radius: 0.5rem;
+  .Checkout .checkout-card {
     padding: 1rem;
+    border-radius: 0.75rem;
   }
 
-  .checkout-title {
-    font-size: 1.3rem;
-  }
-
-  .checkout-card h4 {
-    font-size: 1rem;
-  }
-
-  .place-order-btn {
+  .Checkout .place-order-btn {
     font-size: 0.95rem;
-    padding: 0.6rem;
+    padding: 0.7rem;
   }
 }

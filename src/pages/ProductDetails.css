@@ -120,7 +120,7 @@
 
 @media (max-width: 992px) {
   .ProductDetails .row.g-0 {
-    flex-direction: column; /* Stack image on mobile */
+    flex-direction: column; 
   }
   .ProductDetails .cardProductImg {
     height: 400px;
@@ -135,7 +135,23 @@
   .ProductDetails .cardProduct-body {
     padding: 1.5rem;
   }
+  .ProductDetails .cardProductSpace {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .ProductDetails .cardProductSpace button {
+    flex: 0 0 auto; /* stop stretching */
+    width: 80%;
+    max-width: 250px;
+    text-align: center;
+  }
 }
+
 
 @media (max-width: 480px) {
   .ProductDetails .cardProduct-title {
